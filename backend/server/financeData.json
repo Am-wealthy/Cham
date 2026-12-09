@@ -1,0 +1,10 @@
+{
+  "defaultPayoutAccount": {
+    "bank_name": "OPay Digital Services (PayCom)",
+    "bank_code": "090267",
+    "account_number": "8101234567",
+    "account_name": "BOBO IKE"
+  },
+  "transactions": [],
+  "withdrawals": []
+}

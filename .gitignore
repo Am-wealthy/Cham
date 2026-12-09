@@ -1,0 +1,14 @@
+node_modules/
+build/
+dist/
+coverage/
+.firebase/
+uploads/
+.playwright-cli/
+.DS_Store
+*.log
+.env*
+!.env.example
+!backend/.env.example
+firebase-key.json
+firebase-service-account.json

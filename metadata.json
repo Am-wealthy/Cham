@@ -1,0 +1,10 @@
+{
+  "name": "Teachers Pride",
+  "description": "Click to start working on the student results without stress .",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

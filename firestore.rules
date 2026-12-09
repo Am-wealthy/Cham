@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128;
+    }
+
+    // Connection health check document
+    match /test/{testDoc} {
+      allow read, write: if true;
+    }
+
+    // Schools collection: allow read and write so schools can be registered, logged in, and updated
+    match /schools/{schoolId} {
+      allow read: if true;
+      allow create, update: if isValidId(schoolId);
+      allow delete: if isValidId(schoolId);
+
+      // Class broadsheets subcollection: stores term broadsheets, student scores, rankings
+      match /broadsheets/{broadsheetId} {
+        allow read: if true;
+        allow create, update, delete: if isValidId(broadsheetId);
+      }
+
+      // Sync logs subcollection
+      match /logs/{logId} {
+        allow read, write: if true;
+      }
+    }
+
+    // Short links collection for teacher invite links
+    match /short_links/{linkId} {
+      allow read, write: if isValidId(linkId);
+    }
+
+    // Teacher sync logs collection
+    match /sync_logs/{logId} {
+      allow read, write: if true;
+    }
+
+    // Annual retention records
+    match /annual_retention/{retentionId} {
+      allow read, write: if true;
+    }
+  }
+}

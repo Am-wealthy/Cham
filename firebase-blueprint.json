@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "School": {
+      "title": "School",
+      "description": "School account profile, theme, and settings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "motto": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "theme": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name"]
+    },
+    "Broadsheet": {
+      "title": "Broadsheet",
+      "description": "Master student broadsheet scores, averages, and terminal report card data",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "schoolId": { "type": "string" },
+        "className": { "type": "string" },
+        "term": { "type": "string" },
+        "academicYear": { "type": "string" },
+        "subjects": { "type": "array" },
+        "students": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "className", "term", "academicYear"]
+    }
+  },
+  "firestore": {
+    "/schools/{schoolId}": {
+      "schema": "School",
+      "description": "Collection of schools and administration settings"
+    },
+    "/schools/{schoolId}/broadsheets/{broadsheetId}": {
+      "schema": "Broadsheet",
+      "description": "Collection of computed term broadsheets for each school"
+    }
+  }
+}
